@@ -1,7 +1,7 @@
 package com.vogli.backend.controller;
 
 import com.vogli.backend.models.Compra;
-import com.vogli.backend.repository.CompraRepository;
+import com.vogli.backend.service.CompraService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,18 +13,15 @@ import java.util.List;
 public class CompraController {
 
     @Autowired
-    private CompraRepository compraRepository;
+    private CompraService compraService;
 
     @GetMapping
     public List<Compra> listarCompras() {
-        return compraRepository.findAll();
+        return compraService.listarCompras();
     }
 
     @PostMapping
     public Compra guardarCompra(@RequestBody Compra compra) {
-        if (compra.getFechaCompra() == null) {
-            compra.setFechaCompra(java.time.LocalDateTime.now());
-        }
-        return compraRepository.save(compra);
+        return compraService.guardarCompra(compra);
     }
 }
